@@ -1,0 +1,37 @@
+# 全球数字贸易智能预测平台
+
+## 研究范围
+全球多个经济体年度面板数据，默认年份2005—2024。
+
+## 预测目标
+- 商品出口额（现价美元）
+- 商品进口额（现价美元）
+- 数字服务出口额（现价美元）
+
+## 数据来源
+- WTO Digitally Delivered Services Trade Dataset：上传WTO原始批量CSV，筛选FLOW=X、PARTNER=World、INDICATOR=DDS，百万美元换算为美元。
+- World Bank WDI：商品出口TX.VAL.MRCH.CD.WT、商品进口TM.VAL.MRCH.CD.WT、GDP、人口、互联网使用率、固定宽带、官方汇率。
+- WDI API公开访问，无需API密钥。
+
+## 部署到Streamlit Community Cloud
+1. 在GitHub新建一个全新的公开仓库。
+2. 上传本包内的 `app.py`（将 `global_digital_trade_app.py` 重命名为 `app.py`）和 `requirements.txt`（将 `global_requirements.txt` 重命名为 `requirements.txt`）。
+3. 登录 https://share.streamlit.io/，创建应用。
+4. Repository选择新仓库，Branch选择main，Main file path填写app.py。
+5. 部署后打开网页，上传WTO原始批量CSV。
+6. 选择年份范围，点击“获取全球真实数据并构建面板”。
+
+## 本地运行
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## 方法说明与限制
+- 采用经济体—年份面板数据。
+- 按年份切分训练和测试集，测试集为最后若干年份。
+- 对目标金额采用log1p训练，预测后还原美元。
+- 与训练集均值基准模型比较。
+- 各指标覆盖年份和缺失程度不同，合并后样本量会减少。
+- `country_id`为类别编码，模型可能把类别编号当作有序数值；正式研究可进一步改为独热编码或其他国家效应处理。
+- 数据覆盖并不意味着预测必然准确；需要报告样本量、指标口径、时间划分和基准比较结果。
