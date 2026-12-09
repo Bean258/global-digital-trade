@@ -16,7 +16,7 @@ from modules.visualization import (
 
 APP_VERSION = "1.0.0"
 APP_DATE = "2026-12-09"
-APP_AUTHOR = "项目开发者"
+APP_AUTHOR = "24001078姜炫辰"
 
 st.set_page_config(
     page_title="全球数字贸易智能预测平台",
